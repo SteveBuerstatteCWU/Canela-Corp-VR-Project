@@ -1,59 +1,127 @@
+
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GazeInteractor : MonoBehaviour
 {
-    [SerializeField] Transform head;            // the Main Camera
-    [SerializeField] BlockSpawner spawner;
-    [SerializeField] GameManager game;
-    [SerializeField] float maxDistance = 15f;
+    [Header("References")]
+    [SerializeField] private Transform head;
+    [SerializeField] private BlockSpawner spawner;
+    [SerializeField] private GameManager game;
 
-    Block held;
+    [Header("Gaze Settings")]
+    [SerializeField] private float maxDistance = 15f;
 
+    [Header("Held Block Settings")]
+    [SerializeField] private float holdDistance = 1.2f;
+    [SerializeField] private float holdHeight = -0.35f;
+    [SerializeField] private float holdSpeed = 12f;
+
+    private Block held;
+
+    // Detect Google Cardboard trigger input.
     static bool Tapped()
     {
-        #if UNITY_EDITOR
-                return Input.GetMouseButtonDown(0);     // left click = Cardboard button
-        #else
-                return Google.XR.Cardboard.Api.IsTriggerPressed;
-        #endif
+    #if UNITY_EDITOR
+
+        return Mouse.current != null &&
+            Mouse.current.leftButton.wasPressedThisFrame;
+
+    #else
+
+        return Google.XR.Cardboard.Api.IsTriggerPressed;
+
+    #endif
     }
 
-    void Update()
+    private void Update()
     {
-        Physics.Raycast(head.position, head.forward, out RaycastHit hit, maxDistance);
+        if (head == null || spawner == null || game == null)
+            return;
+
+        // Create a ray originating from the center of the Main Camera.
+        Ray ray = new Ray(head.position, head.forward);
+
+        // Detect the object directly in front of the camera.
+        bool hasHit = Physics.Raycast(
+            ray,
+            out RaycastHit hit,
+            maxDistance
+        );
+
+        // Read Cardboard trigger input.
         bool tap = Tapped();
 
+        // Handle block selection or placement.
         if (held == null)
         {
-            Block b = hit.collider ? hit.collider.GetComponentInParent<Block>() : null;
-
-            if (tap && b != null && b == spawner.Front)
-            {
-                held = spawner.TakeFront();
-                held.SetPhysical(false);         // gaze ray passes through it
-                held.SetHighlight(true);         // highlight while holding
-            }
+            SelectBlock(hasHit, hit, tap);
         }
         else
         {
-            Vector3 hover = head.position + head.forward * 1.2f + Vector3.down * 0.35f;
-            held.transform.position = Vector3.Lerp(
-                held.transform.position, hover, 12f * Time.deltaTime);
+            MoveHeldBlock();
+            PlaceBlock(hasHit, hit, tap);
+        }
+    }
 
-            CacheSlot slot = hit.collider
-                ? hit.collider.GetComponentInParent<CacheSlot>()
-                : null;
+    private void SelectBlock(
+        bool hasHit,
+        RaycastHit hit,
+        bool tap)
+    {
+        if (!hasHit || !tap)
+            return;
 
-            if (tap && slot != null)
-            {
-                // true  = the block left the player's hands (placed, or sent back to the belt)
-                // false = keep holding it (the player still has to choose a block to evict)
-                if (game.TryPlace(held, slot))
-                {
-                    held.SetHighlight(false);    // remove highlight once it is placed
-                    held = null;
-                }
-            }
+        Block block = hit.collider.GetComponentInParent<Block>();
+
+        if (block == null)
+            return;
+
+        // Only allow selection of the front block.
+        if (block != spawner.Front)
+            return;
+
+        held = spawner.TakeFront();
+
+        if (held == null)
+            return;
+
+        held.SetPhysical(false);
+        held.SetHighlight(true);
+    }
+
+    private void MoveHeldBlock()
+    {
+        Vector3 hoverPosition =
+            head.position +
+            head.forward * holdDistance +
+            head.up * holdHeight;
+
+        held.transform.position = Vector3.Lerp(
+            held.transform.position,
+            hoverPosition,
+            holdSpeed * Time.deltaTime
+        );
+    }
+
+    private void PlaceBlock(
+        bool hasHit,
+        RaycastHit hit,
+        bool tap)
+    {
+        if (!hasHit || !tap)
+            return;
+
+        CacheSlot slot = hit.collider.GetComponentInParent<CacheSlot>();
+
+        if (slot == null)
+            return;
+
+        // Try to place the block in the selected cache slot.
+        if (game.TryPlace(held, slot))
+        {
+            held.SetHighlight(false);
+            held = null;
         }
     }
 }
