@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] CacheSlot[] allSlots;       // drag all 8 slots in
     [SerializeField] TMP_Text monitorText, scoreText, strikesText, answerText;
     [SerializeField] WrongSlotSound wrongSlotSound;      // optional (Eli's sound); leave empty if unused
+    [SerializeField] GameObject gameOverTint;
 
     static readonly Color Orange = new Color(1f, 0.6f, 0.2f);
 
@@ -31,6 +32,7 @@ public class GameManager : MonoBehaviour
         monitorText.text = $"Set Index = Block % {setCount}";
 
         answerText.gameObject.SetActive(false);
+        gameOverTint.SetActive(false);
 
         UpdateHud();
     }
@@ -191,7 +193,7 @@ public class GameManager : MonoBehaviour
         else
         {
             score += 3;
-            ShowAnswer($"\nNot quite.\n{policy} would evict Block {bestNumber}.\nYou evicted Block {chosenNumber}.");
+            ShowAnswer($"\nNot quite, {policy} would evict Block {bestNumber}.\nYou evicted Block {chosenNumber}.");
 
             if (strikeOnBadEviction)
             {
@@ -265,6 +267,8 @@ public class GameManager : MonoBehaviour
     void EndGame()
     {
         gameOver = true;
+
+        gameOverTint.SetActive(true);
 
         spawner.enabled = false;
 
