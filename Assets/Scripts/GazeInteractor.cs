@@ -52,6 +52,15 @@ public class GazeInteractor : MonoBehaviour
         // Read Cardboard trigger input.
         bool tap = Tapped();
 
+        if (tap && hit.collider != null){
+            DoorInteraction door = hit.collider.GetComponentInParent<DoorInteraction>();
+
+            if (door != null)
+            {
+                door.Interact();
+            }
+        }
+
         // Handle block selection or placement.
         if (held == null)
         {

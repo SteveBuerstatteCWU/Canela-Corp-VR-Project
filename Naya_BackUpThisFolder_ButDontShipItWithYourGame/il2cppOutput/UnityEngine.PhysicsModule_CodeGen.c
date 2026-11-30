@@ -27,6 +27,11 @@ extern void ControllerColliderHit_Create_mCBCC20D4F39C4015AA9D10141C9B4AFAA7D8DE
 extern void ControllerColliderHit_Update_mA4A2CD29BC682DDCDD2B0CEB2357C24237A83121 (void);
 extern void ControllerColliderHit__ctor_m7DDDC7B3A2847014BF033353283D2233246A9373 (void);
 extern void ControllerColliderHit__cctor_m0420B1A411768C0F77D0F7B09617707E81DE9751 (void);
+extern void CharacterController_Move_mE3F7AC1B4A2D6955980811C088B68ED3A31D2DA4 (void);
+extern void CharacterController_get_isGrounded_m548072EC190878925C0F97595B6C307714EFDD67 (void);
+extern void CharacterController__ctor_m6A906ADB773BC0AE534C9348A56747D931B194B3 (void);
+extern void CharacterController_Move_Injected_mBEBD5E60205BE4989D4BA963EBE81C06157CE598 (void);
+extern void CharacterController_get_isGrounded_Injected_m987841759335E5E44E02AAD43FF657597E41AA14 (void);
 extern void Collider_set_enabled_m8D5C3B5047592D227A52560FC9723D176E209F70 (void);
 extern void Collider_get_attachedRigidbody_m060304DB909A1FACD260EBB619D64D39129739AD (void);
 extern void Collider_set_isTrigger_mFCD22F3EB5E28C97863956AB725D53F7F4B7CA78 (void);
@@ -102,7 +107,7 @@ extern void RaycastHit_get_normal_mD8741B70D2039C5CAFC4368D4CE59D89562040B5 (voi
 extern void RaycastHit_get_distance_m035194B0E9BB6229259CFC43B095A9C8E5011C78 (void);
 extern void RaycastHit_get_transform_m89DB7FCFC50E0213A37CBE089400064B8FA19155 (void);
 extern void RaycastHit_get_rigidbody_mE6FCB1B1A9F0C8D4185A484C10B9A5403CCD6005 (void);
-static Il2CppMethodPointer s_methodPointers[95] = 
+static Il2CppMethodPointer s_methodPointers[100] = 
 {
 	EmbeddedAttribute__ctor_m97DAFCB0D0AB5343C00A91C28E32BC2BB8949B37,
 	RefSafetyRulesAttribute__ctor_m8F1FAFFA7508731C7EA4C4138F035BDCBCE0DFED,
@@ -124,6 +129,11 @@ static Il2CppMethodPointer s_methodPointers[95] =
 	ControllerColliderHit_Update_mA4A2CD29BC682DDCDD2B0CEB2357C24237A83121,
 	ControllerColliderHit__ctor_m7DDDC7B3A2847014BF033353283D2233246A9373,
 	ControllerColliderHit__cctor_m0420B1A411768C0F77D0F7B09617707E81DE9751,
+	CharacterController_Move_mE3F7AC1B4A2D6955980811C088B68ED3A31D2DA4,
+	CharacterController_get_isGrounded_m548072EC190878925C0F97595B6C307714EFDD67,
+	CharacterController__ctor_m6A906ADB773BC0AE534C9348A56747D931B194B3,
+	CharacterController_Move_Injected_mBEBD5E60205BE4989D4BA963EBE81C06157CE598,
+	CharacterController_get_isGrounded_Injected_m987841759335E5E44E02AAD43FF657597E41AA14,
 	Collider_set_enabled_m8D5C3B5047592D227A52560FC9723D176E209F70,
 	Collider_get_attachedRigidbody_m060304DB909A1FACD260EBB619D64D39129739AD,
 	Collider_set_isTrigger_mFCD22F3EB5E28C97863956AB725D53F7F4B7CA78,
@@ -206,16 +216,16 @@ extern void PhysicsScene_Equals_mE3A11329AB6C2F4F76D2321D8BAE52671A2EDDA3_Adjust
 extern void PhysicsScene_Equals_m81E4A78FC3644FDC44044B3A5F19F1C4283648A1_AdjustorThunk (void);
 static Il2CppTokenAdjustorThunkPair s_adjustorThunks[4] = 
 {
-	{ 0x0600004E, PhysicsScene_ToString_mA4E28A3068A823D16D96BBA45115A2C457FC57C7_AdjustorThunk },
-	{ 0x06000050, PhysicsScene_GetHashCode_m368888FB861F994FADEEDD281BD02B090C561814_AdjustorThunk },
-	{ 0x06000051, PhysicsScene_Equals_mE3A11329AB6C2F4F76D2321D8BAE52671A2EDDA3_AdjustorThunk },
-	{ 0x06000052, PhysicsScene_Equals_m81E4A78FC3644FDC44044B3A5F19F1C4283648A1_AdjustorThunk },
+	{ 0x06000053, PhysicsScene_ToString_mA4E28A3068A823D16D96BBA45115A2C457FC57C7_AdjustorThunk },
+	{ 0x06000055, PhysicsScene_GetHashCode_m368888FB861F994FADEEDD281BD02B090C561814_AdjustorThunk },
+	{ 0x06000056, PhysicsScene_Equals_mE3A11329AB6C2F4F76D2321D8BAE52671A2EDDA3_AdjustorThunk },
+	{ 0x06000057, PhysicsScene_Equals_m81E4A78FC3644FDC44044B3A5F19F1C4283648A1_AdjustorThunk },
 };
 IL2CPP_EXTERN_C const Il2CppCodeGenModule g_UnityEngine_PhysicsModule_CodeGenModule;
 const Il2CppCodeGenModule g_UnityEngine_PhysicsModule_CodeGenModule = 
 {
 	"UnityEngine.PhysicsModule.dll",
-	95,
+	100,
 	s_methodPointers,
 	4,
 	s_adjustorThunks,

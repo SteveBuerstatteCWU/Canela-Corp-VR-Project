@@ -277,5 +277,6 @@ public class GameManager : MonoBehaviour
 
         monitorText.text = $"You're fired!\nFinal score: {score}";
         answerText.text = "";
+        AudioListener.pause = true;
     }
 }

@@ -287,6 +287,8 @@ UnityEngine.Application::get_runInBackground
 UnityEngine.Application::OpenURL_Injected
 UnityEngine.Application::Quit
 UnityEngine.Application::get_platform
+UnityEngine.AsyncOperation::InternalDestroy
+UnityEngine.AsyncOperation::InternalSetManagedObject
 UnityEngine.Audio.SampleProviderBindings::CreateGeneratorHeader_Injected
 UnityEngine.Audio.ScriptableProcessorBindings::CheckProcessorExistsInternal_Injected
 UnityEngine.AudioClip::IsLegacyFormat_Injected
@@ -297,6 +299,7 @@ UnityEngine.AudioClip::get_samples_Injected
 UnityEngine.AudioClip::Construct_Internal_Injected
 UnityEngine.AudioClip::CreateUserSound_Injected
 UnityEngine.AudioClip::GetName_Injected
+UnityEngine.AudioListener::set_pause
 UnityEngine.AudioSettings::StartAudioOutput
 UnityEngine.AudioSettings::StopAudioOutput
 UnityEngine.AudioSource::PlayHelper_Injected
@@ -396,6 +399,8 @@ UnityEngine.CanvasRenderer::set_cull_Injected
 UnityEngine.CanvasRenderer::set_hasPopInstruction_Injected
 UnityEngine.CanvasRenderer::set_materialCount_Injected
 UnityEngine.CanvasRenderer::set_popMaterialCount_Injected
+UnityEngine.CharacterController::get_isGrounded_Injected
+UnityEngine.CharacterController::Move_Injected
 UnityEngine.Collider::get_attachedRigidbody_Injected
 UnityEngine.Collider::set_enabled_Injected
 UnityEngine.Collider::set_isTrigger_Injected
@@ -417,6 +422,8 @@ UnityEngine.Cubemap::get_isReadable_Injected
 UnityEngine.CubemapArray::Internal_CreateImpl
 UnityEngine.CubemapArray::get_isReadable_Injected
 UnityEngine.Cursor::SetCursor_Injected
+UnityEngine.Cursor::set_lockState
+UnityEngine.Cursor::set_visible
 UnityEngine.Cursor::get_lockState
 UnityEngine.Debug::get_isDebugBuild
 UnityEngine.Debug::ExtractStackTraceNoAlloc_Injected
@@ -586,6 +593,7 @@ UnityEngine.GUIUtility::get_systemCopyBuffer_Injected
 UnityEngine.GUIUtility::set_pixelsPerPoint
 UnityEngine.GUIUtility::set_systemCopyBuffer_Injected
 UnityEngine.Hash128::Hash128ToStringImpl_Injected
+UnityEngine.Input::GetKeyDownInt
 UnityEngine.Input::GetKeyInt
 UnityEngine.Input::GetMouseButton
 UnityEngine.Input::GetMouseButtonDown
@@ -607,6 +615,7 @@ UnityEngine.IntegratedSubsystem::Start_Injected
 UnityEngine.IntegratedSubsystem::Stop_Injected
 UnityEngine.Internal.InputUnsafeUtility::GetButtonDown_Injected
 UnityEngine.Internal.InputUnsafeUtility::GetButtonUp__Unmanaged
+UnityEngine.Internal.InputUnsafeUtility::GetButton_Injected
 UnityEngine.Internal.InputUnsafeUtility::GetButton__Unmanaged
 UnityEngine.Internal.InputUnsafeUtility::GetKeyDownString__Unmanaged
 UnityEngine.Internal.InputUnsafeUtility::GetKeyString__Unmanaged
@@ -861,6 +870,9 @@ UnityEngine.ResourcesAPIInternal::Load_Injected
 UnityEngine.ResourcesAPIInternal::UnloadAsset_Injected
 UnityEngine.ResourcesAPIInternal::FindObjectsOfTypeAll
 UnityEngine.ResourcesAPIInternal::LoadAll_Injected
+UnityEngine.SceneManagement.SceneManager::get_sceneCount
+UnityEngine.SceneManagement.SceneManager::GetSceneAt_Injected
+UnityEngine.SceneManagement.SceneManagerAPIInternal::LoadSceneAsyncNameIndexInternal_Injected
 UnityEngine.Screen::get_fullScreen
 UnityEngine.Screen::get_height
 UnityEngine.Screen::get_width
